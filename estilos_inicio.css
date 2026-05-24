@@ -1,0 +1,457 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Variables de color para los temas */
+.modo-dia {
+    --bg-color: #F3E5F5;
+    --text-color: #333;
+    --card-bg: white;
+    --footer-bg: #E1BEE7;
+    --footer-title: #43198A;
+}
+
+.modo-noche {
+    --bg-color: #1A1A2E;
+    --text-color: #E0E0E0;
+    --card-bg: #16213E;
+    --footer-bg: #0F3460;
+    --footer-title: #BB86FC; /* Tono lila claro para legibilidad */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #43198A;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-logo {
+    max-height: 80px; /* Logo más grande */
+}
+
+.nav-der {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.perfil-columna {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Alineado a la derecha */
+    gap: 10px;
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.user-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #E1BEE7;
+}
+
+.username {
+    font-weight: 600;
+}
+
+/* Menú Desplegable */
+.menu-desplegable {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-desplegar {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido-desplegable {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 150px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 100;
+    border-radius: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.contenido-desplegable a {
+    color: #43198A;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.contenido-desplegable a:hover {
+    background-color: #F3E5F5;
+}
+
+/* Botón de cerrar sesión con fondo y letras rojas */
+.contenido-desplegable a.logout-btn {
+    background-color: #ff0000;
+    color: #ffffff; /* Letras blancas para contraste, o rojas si el fondo es claro? El usuario dijo fondo y letras rojas. Probemos con fondo rojo suave y letras rojas */
+    font-weight: bold;
+}
+
+.contenido-desplegable a.logout-btn:hover {
+    background-color: #cc0000;
+}
+
+.show {
+    display: block;
+}
+
+/* Botón Tema */
+#btn-tema {
+    padding: 5px 15px;
+    border-radius: 4px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#btn-tema:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Contenido Principal y Barra Superior */
+.contenido-principal {
+    flex: 1;
+    padding: 20px 40px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.top-bar-izq {
+    display: flex;
+    align-items: center;
+}
+
+.btn-categorias {
+    background-color: #43198A;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-categorias:hover {
+    background-color: #5D26B5;
+}
+
+.top-bar-der {
+    flex: 0.6;
+}
+
+.search-container {
+    width: 100%;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #E1BEE7;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: #43198A;
+}
+
+/* Menú Lateral de Categorías - Ajustado al contenido principal */
+.sidebar-categorias {
+    height: calc(100% - 140px); /* Ajustado para que no tape navbar/footer si se desea, o relativo al main */
+    width: 0;
+    position: absolute; /* Cambiado de fixed a absolute para que dependa del contenedor relativo */
+    z-index: 50;
+    top: 0;
+    left: 0;
+    background-color: var(--card-bg);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 40px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    border-radius: 0 12px 12px 0;
+}
+
+.sidebar-categorias a {
+    padding: 10px 25px;
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--text-color);
+    display: block;
+    transition: 0.3s;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.sidebar-categorias a:hover {
+    background-color: #F3E5F5;
+    color: #43198A;
+}
+
+.sidebar-categorias .closebtn {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 24px; /* X más pequeña */
+    margin-left: 0;
+    border-bottom: none;
+}
+
+/* Contenedor relativo para el sidebar dentro del main */
+.main-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Grid de Productos y Tarjeta Añadir */
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centrado */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card-anadir {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 3px dashed #43198A;
+    border-radius: 15px;
+    width: 250px; /* Ancho fijo para mantener la forma en flex */
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+    text-decoration: none;
+    color: #43198A;
+}
+
+.card-anadir:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.anadir-icono {
+    font-size: 4rem;
+    font-weight: 200;
+    margin-bottom: 15px;
+}
+
+/* Tarjeta de Producto */
+.card-producto {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    width: 250px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.card-producto:hover {
+    transform: translateY(-5px);
+}
+
+.producto-img-contenedor {
+    width: 100%;
+    height: 220px;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.producto-img-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-imagen {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.producto-info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.05); /* Ligero grosor visual */
+}
+
+.user-badges {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+.badge-estrella, .badge-vip {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.badge-vip {
+    color: #00ffff; /* Cian para el diamante */
+}
+
+.producto-detalles {
+    text-align: left;
+}
+
+.producto-nombre {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.producto-precio {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #43198A;
+}
+
+.modo-noche .producto-precio {
+    color: #BB86FC;
+}
+
+
+/* Footer */
+.footer {
+    background-color: var(--footer-bg);
+    padding: 30px;
+    text-align: center;
+    border-top: 2px solid #43198A;
+    transition: background-color 0.3s;
+}
+
+.footer-seccion {
+    margin-bottom: 20px;
+}
+
+.footer-seccion h3 {
+    color: var(--footer-title);
+    margin-bottom: 10px;
+}
+
+.footer-seccion p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Banner VIP */
+.banner-vip {
+    background-color: #B3E5FC; /* Azul claro */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #01579B; /* Azul oscuro para texto */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.banner-vip-texto {
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emoji-vip {
+    font-size: 1.5rem;
+}
+
+.btn-comprar-vip {
+    background-color: #0288D1;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-comprar-vip:hover {
+    background-color: #01579B;
+    transform: scale(1.05);
+}
+
+.modo-noche .banner-vip {
+    background-color: #0277BD;
+    color: white;
+}

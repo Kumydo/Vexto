@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #F3E5F5; /* Lila muy claro (Pastel) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.contenedor-login {
+    width: 100%;
+    max-width: 600px;
+    padding: 50px 20px; /* Margen superior e inferior de 50px */
+    
+}
+
+.caja-login {
+    background-color: white;
+    border: 4px solid #43198A;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.cabecera-login {
+    padding: 30px;
+    border-bottom: 2px solid #af8ee7;
+}
+
+.cabecera-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-centrado {
+    max-width: 120px;
+    height: auto;
+}
+
+.cabecera-contenido h1 {
+    color: #43198A;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.formulario-login {
+    padding: 30px;
+}
+
+.campo {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    color: #43198A;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.campo input {
+    padding: 12px;
+    border: 1px solid #CE93D8;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.campo input:focus {
+    border-color: #43198A;
+}
+
+.campo .input-error {
+    border-color: #D32F2F;
+}
+
+.mensaje-error {
+    color: #8B0000; /* Rojo oscuro */
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.error-general {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.botones-login {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espacio controlado entre botones */
+    margin-top: 10px;
+}
+
+.registro-botones {
+    gap: 40px; /* Más separación entre los botones de registro */
+}
+
+.info-requisitos {
+    font-size: 0.75rem;
+    color: #5a5a5a;
+    margin-top: 5px;
+    padding-left: 3px;
+    line-height: 1.2;
+    font-style: italic;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.3s, transform 0.2s;
+    font-size: 1rem;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primario {
+    background-color: #43198A;
+    color: white;
+}
+
+.btn-secundario {
+    background-color: #E1BEE7;
+    color: #43198A;
+    border: 1px solid #43198A;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
